@@ -1,1 +1,172 @@
+// funds.js
+// Mutual Fund Management Service
+// BS-VF-2026
+
+import prisma from "./db.js";
+
+const fundService = {
+
+  // Create a new fund
+  async createFund(data) {
+
+    const {
+      fundName,
+      category,
+      amc,
+      benchmark,
+      expenseRatio,
+      riskLevel
+    } = data;
+
+    if (!fundName || !category) {
+      throw new Error(
+        "Fund name and category are required."
+      );
+    }
+
+    return prisma.fund.create({
+      data: {
+        fundName,
+        category,
+        amc,
+        benchmark,
+        expenseRatio:
+          expenseRatio == null
+            ? null
+            : Number(expenseRatio),
+        riskLevel
+      }
+    });
+  },
+
+  // Retrieve all funds
+  async getAllFunds({
+    category,
+    riskLevel,
+    search,
+    page = 1,
+    limit = 20
+  } = {}) {
+
+    const pageNumber = Math.max(1, Number(page));
+    const pageSize = Math.min(
+      100,
+      Math.max(1, Number(limit))
+    );
+
+    const where = {};
+
+    if (category) {
+      where.category = category;
+    }
+
+    if (riskLevel) {
+      where.riskLevel = riskLevel;
+    }
+
+    if (search) {
+      where.fundName = {
+        contains: search,
+        mode: "insensitive"
+      };
+    }
+
+    const [funds, total] = await Promise.all([
+      prisma.fund.findMany({
+        where,
+        skip: (pageNumber - 1) * pageSize,
+        take: pageSize,
+        orderBy: {
+          fundName: "asc"
+        }
+      }),
+
+      prisma.fund.count({ where })
+    ]);
+
+    return {
+      funds,
+      pagination: {
+        total,
+        page: pageNumber,
+        limit: pageSize,
+        totalPages: Math.ceil(total / pageSize)
+      }
+    };
+  },
+
+  // Retrieve one fund
+  async getFundById(id) {
+
+    return prisma.fund.findUnique({
+      where: {
+        id: Number(id)
+      },
+      include: {
+        schemes: true,
+        performance: true
+      }
+    });
+  },
+
+  // Update fund
+  async updateFund(id, data) {
+
+    const allowedFields = [
+      "fundName",
+      "category",
+      "amc",
+      "benchmark",
+      "expenseRatio",
+      "riskLevel"
+    ];
+
+    const updateData = {};
+
+    for (const field of allowedFields) {
+      if (data[field] !== undefined) {
+        updateData[field] = data[field];
+      }
+    }
+
+    if (updateData.expenseRatio !== undefined) {
+      updateData.expenseRatio =
+        Number(updateData.expenseRatio);
+    }
+
+    return prisma.fund.update({
+      where: {
+        id: Number(id)
+      },
+      data: updateData
+    });
+  },
+
+  // Delete fund
+  async deleteFund(id) {
+
+    return prisma.fund.delete({
+      where: {
+        id: Number(id)
+      }
+    });
+  },
+
+  // Fund category summary
+  async getCategorySummary() {
+
+    return prisma.fund.groupBy({
+      by: ["category"],
+      _count: {
+        id: true
+      },
+      orderBy: {
+        category: "asc"
+      }
+    });
+  }
+
+};
+
+export default fundService;
 
