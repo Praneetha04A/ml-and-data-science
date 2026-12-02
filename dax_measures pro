@@ -1,1 +1,186 @@
+// ===========================================
+// BS-VF-2026
+// FINANCIAL INTELLIGENCE ANALYTICS PLATFORM
+// POWER BI DAX MEASURES
+// ===========================================
+
+
+// 1. Total Assets Under Management
+
+Total AUM =
+SUM(Funds[AUM])
+
+
+// 2. Total Number of Funds
+
+Total Funds =
+DISTINCTCOUNT(Funds[Fund_ID])
+
+
+// 3. Average NAV
+
+Average NAV =
+AVERAGE(Fund_NAV[NAV])
+
+
+// 4. Latest NAV
+
+Latest NAV =
+VAR LatestDate =
+    MAX(Fund_NAV[Date])
+RETURN
+    CALCULATE(
+        AVERAGE(Fund_NAV[NAV]),
+        Fund_NAV[Date] = LatestDate
+    )
+
+
+// 5. Total Investors
+
+Total Investors =
+DISTINCTCOUNT(Investors[Investor_ID])
+
+
+// 6. Total Investment
+
+Total Investment =
+SUM(Transactions[Amount])
+
+
+// 7. SIP Investment
+
+Total SIP Investment =
+CALCULATE(
+    [Total Investment],
+    Transactions[Transaction_Type] = "SIP"
+)
+
+
+// 8. Lumpsum Investment
+
+Total Lumpsum Investment =
+CALCULATE(
+    [Total Investment],
+    Transactions[Transaction_Type] = "Lumpsum"
+)
+
+
+// 9. Redemption Amount
+
+Total Redemption =
+CALCULATE(
+    [Total Investment],
+    Transactions[Transaction_Type] = "Redemption"
+)
+
+
+// 10. Average Expense Ratio
+
+Average Expense Ratio =
+AVERAGE(Funds[Expense_Ratio])
+
+
+// 11. Number of Schemes
+
+Total Schemes =
+DISTINCTCOUNT(Schemes[Scheme_ID])
+
+
+// 12. Average Fund Return
+
+Average Fund Return =
+AVERAGE(Performance[Annual_Return])
+
+
+// 13. Average Sharpe Ratio
+
+Average Sharpe Ratio =
+AVERAGE(Performance[Sharpe_Ratio])
+
+
+// 14. Average Sortino Ratio
+
+Average Sortino Ratio =
+AVERAGE(Performance[Sortino_Ratio])
+
+
+// 15. Average Beta
+
+Average Beta =
+AVERAGE(Performance[Beta])
+
+
+// 16. Average Alpha
+
+Average Alpha =
+AVERAGE(Performance[Alpha])
+
+
+// 17. Maximum Drawdown
+
+Maximum Drawdown =
+MIN(Performance[Drawdown])
+
+
+// 18. Total Transaction Count
+
+Total Transactions =
+COUNTROWS(Transactions)
+
+
+// 19. Average SIP Amount
+
+Average SIP Amount =
+CALCULATE(
+    AVERAGE(Transactions[Amount]),
+    Transactions[Transaction_Type] = "SIP"
+)
+
+
+// 20. Investment Growth
+
+Investment Growth =
+DIVIDE(
+    [Total Investment] -
+    [Total Redemption],
+    [Total Investment],
+    0
+)
+
+
+// 21. Fund Count by Category
+
+Funds by Category =
+DISTINCTCOUNT(Funds[Fund_ID])
+
+
+// 22. Predicted Fund Score
+
+Average ML Score =
+AVERAGE(ML_Predictions[Predicted_Score])
+
+
+// 23. Risk Classification
+
+Risk Classification =
+SWITCH(
+    TRUE(),
+    [Average Beta] < 0.7, "Low Risk",
+    [Average Beta] < 1.2, "Moderate Risk",
+    "High Risk"
+)
+
+
+// 24. Investment Share
+
+Investment Share =
+DIVIDE(
+    [Total Investment],
+    CALCULATE(
+        [Total Investment],
+        ALL(Funds)
+    ),
+    0
+)
+
 
