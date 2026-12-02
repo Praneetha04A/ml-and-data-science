@@ -1,1 +1,73 @@
+# BS-VF-2026
+# Full-Stack Financial Intelligence Platform
+
+services:
+
+  database:
+    image: postgres:16
+    container_name: bluestock_postgres
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: bluestock
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: financial_intelligence
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U bluestock -d financial_intelligence
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: bluestock_redis
+
+    restart: unless-stopped
+
+    ports:
+      - "6379:6379"
+
+    volumes:
+      - redis_data:/data
+
+    command: redis-server --appendonly yes
+
+  backend:
+    build:
+      context: ./backend
+
+    container_name: bluestock_backend
+
+    restart: unless-stopped
+
+    ports:
+      - "5000:5000"
+
+    env_file:
+      - .env
+
+    environment:
+      DATABASE_URL: postgresql://bluestock:${DB_PASSWORD}@database:5432/financial_intelligence
+      REDIS_URL: redis://redis:6379
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+      redis:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  redis_data:
 
