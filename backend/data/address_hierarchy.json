@@ -1,0 +1,87 @@
+{
+  "states": [
+    {
+      "state": "Karnataka",
+      "districts": [
+        {
+          "district": "Bengaluru Urban",
+          "sub_districts": [
+            {
+              "sub_district": "Bengaluru North",
+              "villages": [
+                { "village": "Hebbal", "pincode": "560024" },
+                { "village": "Yelahanka", "pincode": "560064" },
+                { "village": "Jakkur", "pincode": "560064" }
+              ]
+            },
+            {
+              "sub_district": "Bengaluru South",
+              "villages": [
+                { "village": "Jayanagar", "pincode": "560041" },
+                { "village": "JP Nagar", "pincode": "560078" }
+              ]
+            }
+          ]
+        },
+        {
+          "district": "Mysuru",
+          "sub_districts": [
+            {
+              "sub_district": "Mysuru Taluk",
+              "villages": [
+                { "village": "Hebbal Mysuru", "pincode": "570016" },
+                { "village": "Bogadi", "pincode": "570026" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Maharashtra",
+      "districts": [
+        {
+          "district": "Pune",
+          "sub_districts": [
+            {
+              "sub_district": "Haveli",
+              "villages": [
+                { "village": "Wagholi", "pincode": "412207" },
+                { "village": "Kharadi", "pincode": "411014" }
+              ]
+            }
+          ]
+        },
+        {
+          "district": "Mumbai Suburban",
+          "sub_districts": [
+            {
+              "sub_district": "Andheri",
+              "villages": [
+                { "village": "Andheri East", "pincode": "400069" },
+                { "village": "Andheri West", "pincode": "400058" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Madhya Pradesh",
+      "districts": [
+        {
+          "district": "Indore",
+          "sub_districts": [
+            {
+              "sub_district": "Indore Tehsil",
+              "villages": [
+                { "village": "Simrol", "pincode": "453441" },
+                { "village": "Rau", "pincode": "453331" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
