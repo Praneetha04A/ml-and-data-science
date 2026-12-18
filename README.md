@@ -103,3 +103,19 @@ Project Name: Bluestock Village
 
 Project Type: ML and Full Stack Capstone Synergy
 
+## Flow
+API -> PostgreSQL -> Python ML -> Power BI
+
+## Sample Output
+`{"fund": "sample", "risk": "moderate", "forecast": "stable"}`
+
+## Key Files
+- `server.js` - backend API
+- `ml_prediction.py` - ML logic
+- `schema.sql` - database tables
+- `dax_measures.dax` - Power BI formulas
+
+## Run
+`npm install && npm start`  
+`pip install -r requirements.txt`
+
